@@ -1,0 +1,64 @@
+:root {
+  --hms-primary: #2563eb;
+  --hms-navy: #1e293b;
+  --hms-bg: #f8fafc;
+  --hms-border: #e2e8f0;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-color: var(--hms-bg);
+  background-image: radial-gradient(#d1d5db 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+}
+
+.login-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.brand-title {
+  color: var(--hms-navy);
+  font-weight: 700;
+}
+
+.login-submit-btn {
+  background-color: var(--hms-primary);
+  border: none;
+  font-weight: 600;
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+.register-outline-btn {
+  border: 1.5px solid var(--hms-primary);
+  color: var(--hms-primary);
+  background: transparent;
+  font-weight: 600;
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+.divider-container {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1.5rem 0;
+}
+.divider-container::before,
+.divider-container::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid var(--hms-border);
+}
+.divider-text {
+  padding: 0 10px;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}

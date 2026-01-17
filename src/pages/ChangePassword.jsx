@@ -1,15 +1,15 @@
 import { useState } from "react";
+import { toast, ToastContainer } from "react-toastify";
+import CommonNavbar from "../components/CommonNavbar";
 import api from "../api/axios";
 
-function ChangePassword() {
+function UpdatePassword() {
   const [form, setForm] = useState({
     prevPassword: "",
     newPassword: "",
   });
 
   const [fieldErrors, setFieldErrors] = useState({});
-  const [globalError, setGlobalError] = useState("");
-  const [successMsg, setSuccessMsg] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
@@ -27,16 +27,13 @@ function ChangePassword() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setFieldErrors({});
-    setGlobalError("");
-    setSuccessMsg("");
     setLoading(true);
 
     try {
       const response = await api.patch("/auth/password", form);
 
-      setSuccessMsg(response.data.message);
+      toast.success(response.data.message || "Password updated successfully!");
 
-      // optional: clear form
       setForm({
         prevPassword: "",
         newPassword: "",
@@ -46,10 +43,10 @@ function ChangePassword() {
 
       if (typeof errorData === "object") {
         setFieldErrors(errorData);
-      } else if (typeof errorData === "string") {
-        setGlobalError(errorData);
       } else {
-        setGlobalError("Something went wrong. Please try again.");
+        toast.error(
+          errorData || "Failed to update password. Please try again.",
+        );
       }
     } finally {
       setLoading(false);
@@ -57,67 +54,90 @@ function ChangePassword() {
   };
 
   return (
-    <div className="container mt-5">
-      <div className="row justify-content-center">
-        <div className="col-md-4">
-          <div className="card shadow p-4">
-            <h4 className="text-center text-primary mb-3">Change Password</h4>
+    <div className="bg-light min-vh-100">
+      <CommonNavbar />
+      <ToastContainer position="top-right" theme="colored" />
 
-            {globalError && (
-              <div className="alert alert-danger">{globalError}</div>
-            )}
-
-            {successMsg && (
-              <div className="alert alert-success">{successMsg}</div>
-            )}
-
-            <form onSubmit={handleSubmit} noValidate>
-              {/* Previous Password */}
-              <div className="mb-3">
-                <label className="form-label">Previous Password</label>
-                <input
-                  type="password"
-                  name="prevPassword"
-                  className={`form-control ${
-                    fieldErrors.prevPassword ? "is-invalid" : ""
-                  }`}
-                  value={form.prevPassword}
-                  onChange={handleChange}
-                />
-                {fieldErrors.prevPassword && (
-                  <div className="invalid-feedback">
-                    {fieldErrors.prevPassword}
-                  </div>
-                )}
+      <div className="container mt-5">
+        <div className="row justify-content-center">
+          <div className="col-12 col-md-6 col-lg-4">
+            <div className="form-card border-0 shadow-sm">
+              <div className="text-center mb-4">
+                <div className="fs-1 mb-2">🔐</div>
+                <h4 className="fw-bold text-primary mb-1">Update Password</h4>
+                <p className="text-muted small">
+                  Ensure your account remains secure
+                </p>
               </div>
 
-              {/* New Password */}
-              <div className="mb-3">
-                <label className="form-label">New Password</label>
-                <input
-                  type="password"
-                  name="newPassword"
-                  className={`form-control ${
-                    fieldErrors.newPassword ? "is-invalid" : ""
-                  }`}
-                  value={form.newPassword}
-                  onChange={handleChange}
-                />
-                {fieldErrors.newPassword && (
-                  <div className="invalid-feedback">
-                    {fieldErrors.newPassword}
-                  </div>
-                )}
-              </div>
+              <form onSubmit={handleSubmit} noValidate>
+                {/* Previous Password */}
+                <div className="mb-3">
+                  <label className="form-label small fw-bold">
+                    Current Password
+                  </label>
+                  <input
+                    type="password"
+                    name="prevPassword"
+                    className={`form-control shadow-none ${
+                      fieldErrors.prevPassword ? "is-invalid" : ""
+                    }`}
+                    placeholder="Enter current password"
+                    value={form.prevPassword}
+                    onChange={handleChange}
+                  />
+                  {fieldErrors.prevPassword && (
+                    <div className="invalid-feedback">
+                      {fieldErrors.prevPassword}
+                    </div>
+                  )}
+                </div>
 
-              <button
-                type="submit"
-                className="btn btn-primary w-100"
-                disabled={loading}
-              >
-                {loading ? "Updating..." : "Update Password"}
-              </button>
-            </form>
+                {/* New Password */}
+                <div className="mb-4">
+                  <label className="form-label small fw-bold">
+                    New Password
+                  </label>
+                  <input
+                    type="password"
+                    name="newPassword"
+                    className={`form-control shadow-none ${
+                      fieldErrors.newPassword ? "is-invalid" : ""
+                    }`}
+                    placeholder="Enter new strong password"
+                    value={form.newPassword}
+                    onChange={handleChange}
+                  />
+                  {fieldErrors.newPassword && (
+                    <div className="invalid-feedback">
+                      {fieldErrors.newPassword}
+                    </div>
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  className="btn btn-primary w-100 py-2 fw-bold shadow-sm"
+                  disabled={loading}
+                >
+                  {loading ? (
+                    <>
+                      <span className="spinner-border spinner-border-sm me-2"></span>
+                      Updating...
+                    </>
+                  ) : (
+                    "Save Changes"
+                  )}
+                </button>
+              </form>
+            </div>
+
+            <div className="text-center mt-4">
+              <p className="text-muted extra-small">
+                Last updated password ensures better security for your medical
+                data.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -125,4 +145,4 @@ function ChangePassword() {
   );
 }
 
-export default ChangePassword;
+export default UpdatePassword;

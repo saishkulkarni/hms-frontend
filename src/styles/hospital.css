@@ -1,0 +1,400 @@
+/* Hospital Management System - Global Design System
+  Theme: Professional Medical / Enterprise 2026
+*/
+
+:root {
+  /* Color Palette */
+  --hms-primary: #2563eb; /* Brand Blue */
+  --hms-primary-hover: #1d4ed8;
+  --hms-success: #10b981; /* Active Status / Doctors */
+  --hms-info: #0ea5e9; /* Receptionists */
+  --hms-purple: #8b5cf6; /* Patients */
+  --hms-danger: #ef4444; /* Blocked / Delete */
+  --hms-warning: #f59e0b; /* Pending */
+
+  /* Neutral Palette */
+  --hms-bg: #f8fafc; /* Global Background */
+  --hms-card-bg: #ffffff;
+  --hms-text-main: #1e293b; /* Slate 800 */
+  --hms-text-muted: #64748b; /* Slate 500 */
+  --hms-border: #e2e8f0; /* Slate 200 */
+  --hms-input-bg: #ffffff;
+
+  /* Shadows & Layout */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --radius: 12px;
+}
+
+/* ========== GLOBAL RESET ========== */
+body {
+  background-color: var(--hms-bg);
+  color: var(--hms-text-main);
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--hms-navy);
+}
+
+/* ========== NAVBAR ========== */
+.hms-navbar {
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-md);
+}
+
+.hms-brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+/* ========== DASHBOARD CARDS ========== */
+.dashboard-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: none;
+  padding: 1.5rem;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-md);
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Glow Effect for cards */
+.dashboard-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(rgba(255, 255, 255, 0.1), transparent);
+  pointer-events: none;
+}
+
+/* ========== TABLE STYLING ========== */
+.table-card {
+  background: var(--hms-card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--hms-border);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table thead th {
+  background-color: #f1f5f9;
+  color: var(--hms-text-muted);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 1rem;
+  border: none;
+}
+
+.table tbody td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--hms-border);
+  font-size: 0.95rem;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ========== STATUS INDICATORS ========== */
+.status-active {
+  color: var(--hms-success);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+}
+
+.status-active::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background-color: var(--hms-success);
+  border-radius: 50%;
+  margin-right: 8px;
+  box-shadow: 0 0 8px var(--hms-success);
+}
+
+.status-blocked {
+  color: var(--hms-danger);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+}
+
+.status-blocked::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background-color: var(--hms-danger);
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+/* ========== FORM STYLING ========== */
+.form-card {
+  background: var(--hms-card-bg);
+  border-radius: 16px;
+  border: 1px solid var(--hms-border);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--hms-text-main);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.form-control {
+  border-radius: 10px;
+  border: 1px solid var(--hms-border);
+  padding: 0.75rem 1rem;
+  background-color: #fcfdfe;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.form-control:focus {
+  border-color: var(--hms-primary);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+  background-color: #ffffff;
+}
+
+/* ========== UTILITY CLASSES ========== */
+.bg-purple {
+  background-color: var(--hms-purple) !important;
+}
+.text-primary {
+  color: var(--hms-primary) !important;
+}
+.text-info {
+  color: var(--hms-info) !important;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--hms-primary);
+  border: none;
+}
+.btn-primary:hover {
+  background-color: var(--hms-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-outline-danger {
+  border-width: 1.5px;
+  font-weight: 600;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--hms-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+/* ========== ADVANCED NAVBAR ========== */
+.hms-navbar-main {
+  padding: 0.8rem 2rem !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Gradient Themes for Roles */
+.nav-theme-admin {
+  background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%); /* Deep Blue */
+}
+.nav-theme-doctor {
+  background: linear-gradient(90deg, #064e3b 0%, #10b981 100%); /* Deep Green */
+}
+.nav-theme-staff {
+  background: linear-gradient(90deg, #0c4a6e 0%, #0ea5e9 100%); /* Sky Blue */
+}
+.nav-theme-patient {
+  background: linear-gradient(
+    90deg,
+    #4c1d95 0%,
+    #8b5cf6 100%
+  ); /* Royal Purple */
+}
+
+.nav-action-link {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s;
+  text-decoration: none;
+}
+
+.nav-action-link:hover {
+  color: #ffffff;
+}
+
+.btn-logout-custom {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.5rem 1.25rem !important;
+  border-radius: 50px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-logout-custom:hover {
+  background-color: #f1f5f9 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Badge Tweaks */
+.navbar .badge {
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+/* ========== TABLE ENHANCEMENTS ========== */
+.custom-table {
+  border-collapse: separate;
+  border-spacing: 0 8px; /* Adds space between rows */
+}
+
+.custom-table thead th {
+  background-color: transparent !important;
+  border: none;
+  color: var(--hms-text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+.custom-table tbody tr {
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.custom-table tbody tr:hover {
+  transform: scale(1.005);
+  box-shadow: var(--shadow-md);
+  background-color: #fcfdfe;
+}
+
+/* Avatar Circle */
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--hms-primary), #60a5fa);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.extra-small {
+  font-size: 0.7rem;
+}
+
+.bg-primary-subtle {
+  background-color: rgba(37, 99, 235, 0.1) !important;
+}
+
+.transition-all {
+  transition: all 0.2s ease;
+}
+
+/* Specific button hover effects */
+.btn-outline-danger:hover {
+  background-color: var(--hms-danger);
+  color: white;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+.btn-outline-success:hover {
+  background-color: var(--hms-success);
+  color: white;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+.bg-info-gradient {
+  background: linear-gradient(135deg, var(--hms-info), #38bdf8) !important;
+  color: white;
+}
+
+.bg-purple-gradient {
+  background: linear-gradient(135deg, var(--hms-purple), #a78bfa) !important;
+  color: white;
+}
+
+.border-purple {
+  border-color: var(--hms-purple) !important;
+}
+.form-section {
+  background-color: #fcfdfe;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--hms-border);
+}
+
+.section-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--hms-text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bg-primary-subtle {
+  background-color: rgba(37, 99, 235, 0.1) !important;
+}
+
+.form-label {
+  font-size: 0.8rem !important;
+  color: var(--hms-text-muted);
+}
